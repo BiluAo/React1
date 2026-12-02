@@ -34,6 +34,9 @@ const Navbar = () => {
          <li>
             <NavLink to ="/about">About</NavLink>
          </li>
+         <li>
+            <NavLink to ="/register">Register</NavLink>
+         </li>
         <li><a>Settings</a></li>
         <li><a>Logout</a></li>
       </ul>

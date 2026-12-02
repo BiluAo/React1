@@ -19,7 +19,7 @@ const router = createBrowserRouter([
         },
       },
       {
-        path: "/about",
+        path: "/about", 
         lazy: async () => {
           const module = await import("../pages/about/about");
 
@@ -37,7 +37,17 @@ const router = createBrowserRouter([
             Component: module.default,
           };
         },
-      }
+      },
+          {
+        path: "/login",
+        lazy: async () => {
+          const module = await import("../pages/login/Login");
+
+          return {
+            Component: module.default,
+          };
+        },
+      },
     ],
   },
 ]);
