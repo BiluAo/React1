@@ -2,7 +2,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import registerSchema from "./schemas/register-schema";
 import { useState } from "react";
-import { promise } from "zod";
+import { email, promise } from "zod";
+import http from "../../utils/http";
 
 const Register = () => {
   const [isSubmit, setIsSubmit] = useState(false);
@@ -10,6 +11,7 @@ const Register = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm({ resolver: zodResolver(registerSchema) });
 
@@ -18,9 +20,28 @@ const Register = () => {
 
     console.log(data);
 
-    await new Promise((resolve) => setTimeout(resolve, 5000));
+    try {
+      const response = await http.post("/register", {
+        name: data.name,
+        email: data.email,
+        password: data.password,
+      });
+      console.log(response.data);
+    } catch (error) {
+      console.error(error);
 
-    setIsSubmit(false);
+      const apiErrors = error.response?.data?.errors;
+      if (apiErrors) {
+        for (const field in apiErrors) {
+          setError(field,{
+            message : apiErrors[field]
+          })
+        }
+        return;
+      }
+    } finally {
+      setIsSubmit(false);
+    }
   };
 
   return (
@@ -74,7 +95,11 @@ const Register = () => {
               className="btn btn-primary"
               disabled={isSubmit}
             >
-              {isSubmit ? <span className="loading loading-spinner loading-sm"></span> : "Buat Akun"}
+              {isSubmit ? (
+                <span className="loading loading-spinner loading-sm"></span>
+              ) : (
+                "Buat Akun"
+              )}
             </button>
             <button type="reset" className="btn btn-outline">
               Reset
