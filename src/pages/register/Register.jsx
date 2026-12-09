@@ -4,8 +4,11 @@ import registerSchema from "./schemas/register-schema";
 import { useState } from "react";
 import { email, promise } from "zod";
 import http from "../../utils/http";
+import { useNavigate } from "react-router";
+import { nativeEnum } from "zod/v3";
 
 const Register = () => {
+  const navigate = useNavigate()
   const [isSubmit, setIsSubmit] = useState(false);
 
   const {
@@ -26,6 +29,9 @@ const Register = () => {
         email: data.email,
         password: data.password,
       });
+      if (response.status === 201){
+        navigate('/Login')
+      }
       console.log(response.data);
     } catch (error) {
       console.error(error);
