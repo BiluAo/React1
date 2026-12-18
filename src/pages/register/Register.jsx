@@ -30,7 +30,7 @@ const Register = () => {
         password: data.password,
       });
       if (response.status === 201){
-        navigate('/Login')
+        navigate('/')
       }
       console.log(response.data);
     } catch (error) {

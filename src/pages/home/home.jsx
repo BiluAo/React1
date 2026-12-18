@@ -1,10 +1,15 @@
 import React from 'react'
-import { NavLink } from 'react-router'
+import { NavLink, useLoaderData, useRouteLoaderData } from 'react-router'
 
 const home = () => {
+  const {currentUser}=useRouteLoaderData('root-user')
+  const data = useLoaderData()
+
   return (
     <div>
-      <h1>Home Page</h1>
+      <h1>WELCOME, {currentUser.name}</h1>
+
+      {JSON.stringify(data)}
 
       <NavLink to="/about" className="btn btn-primary">
       GO TO ABOUT PAGE

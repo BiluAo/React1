@@ -27,11 +27,13 @@ const Login = () => {
       });
 
       if (response.status === 200) {
+        localStorage.setItem("paw2-auth",response.data?.data?.access_token)
+        localStorage.setItem("paw2-user",JSON.stringify(response.data?.data?.user))
         setIsSuccess(true);
         setMessage("Login berhasil!");
 
         console.log(response.data);
-        navigate("/");
+        navigate("/home");
       }
 
     } catch (error) {

@@ -5,7 +5,7 @@ const ProtectedLayout = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const isLogin = localStorage.getItem("paw2-auth",);
+    const isLogin = localStorage.getItem("paw2-auth");
 
     if (!isLogin) {
       navigate("/");
